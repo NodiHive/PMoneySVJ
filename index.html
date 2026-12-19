@@ -4,50 +4,35 @@
 :root{color-scheme:dark;--ink:#fbf1e9;--muted:#cdb6ba;--pink:#ffd1d6;--bg:#211923;--panel:#362733;--line:#5b424f}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#56403d 0%,var(--bg) 58%);color:var(--ink);font:16px/1.5 system-ui,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #fff1b5;outline-offset:3px}button:disabled{opacity:.5;cursor:default}.wrap{max-width:1060px;margin:auto;padding:28px 20px 50px}.kicker{font-size:12px;letter-spacing:.19em;text-transform:uppercase;color:#eab2bb}.hero{max-width:650px;margin:16px auto 30px;text-align:center}h1,h2,p{margin:0}h1{font-family:Georgia,serif;font-size:clamp(37px,7vw,64px);line-height:1.05;font-weight:normal;letter-spacing:-.04em;margin:14px 0}h2{font-family:Georgia,serif;font-weight:normal;font-size:28px;line-height:1.2}.sub{color:var(--muted);margin:12px 0 18px}.cover{position:relative;max-width:420px;aspect-ratio:4/4.4;margin:22px auto;overflow:hidden;border-radius:150px 150px 24px 24px;border:1px solid #b37c87;box-shadow:0 25px 80px #100d1280}.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}.primary,.secondary{border:0;border-radius:14px;padding:13px 19px;font-weight:650;min-height:49px}.primary{background:#f4c1c9;color:#39212d}.secondary{background:#4a3543;color:var(--ink);border:1px solid var(--line)}.primary:hover{background:#ffe0e2}.secondary:hover{background:#614654}.seal{display:inline-block;border:1px solid #b47b8a;padding:5px 12px;border-radius:40px;color:#edc0ca;font-size:13px}.diary{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(230px,.75fr);gap:18px;align-items:start}.frame{background:#130f15;border:1px solid var(--line);border-radius:22px;overflow:hidden;position:relative}.stage{position:relative;aspect-ratio:4/5;background:#0b090c;overflow:hidden}canvas{width:100%;height:100%;display:block}.recording{position:absolute;top:16px;left:16px;background:#1a1520cc;border-radius:30px;padding:5px 11px;font-size:12px;letter-spacing:.08em}.recording:before{content:"";display:inline-block;width:8px;height:8px;background:#f6909b;border-radius:50%;margin-right:7px}.controls{padding:17px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.controls h2{width:100%;font-size:24px}.controls audio{width:100%;margin-top:4px}.chapters{background:#2d222c;border:1px solid var(--line);border-radius:20px;padding:16px}.chapters h2{margin:5px 0 12px}.entry{width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:13px 10px;border:1px solid transparent;background:transparent;border-radius:12px;color:var(--ink);margin:2px 0}.entry:hover,.entry.active{background:#493440;border-color:#7c5464}.num{font:20px Georgia;color:#f3b7c6;min-width:31px}.entry small{display:block;color:var(--muted)}.setup{margin-top:25px;background:#2d222c;border:1px solid var(--line);padding:20px;border-radius:20px}.setup h2{margin-bottom:10px}.setup-grid{display:grid;gap:8px;margin:12px 0}.setup-row{padding:10px;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:1fr;gap:6px}.setup-row input[type=text]{background:#211923;border:1px solid #735867;border-radius:8px;padding:8px;color:var(--ink);width:100%}.setup-row input[type=file]{font-size:13px;max-width:100%}.setup-row .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.status{font-size:13px;color:#f0c3cb}.note{font-size:13px;color:var(--muted);margin:8px 0}.end{color:#d9b7bf;text-align:center;margin:23px 0;font-family:Georgia,serif;font-size:18px}.hidden{display:none!important}@media(max-width:700px){.diary{grid-template-columns:1fr}.wrap{padding:20px 12px}.hero{margin-top:10px}.stage{aspect-ratio:4/5}.cover{max-width:300px}.chapters h2{font-size:23px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head>
 <body><main class="wrap"><section id="cover" class="hero"><span class="seal">PRIVATE • FOR MAUREEN ONLY</span><h1>P Money’s<br>Secret Diary</h1><p class="sub">A little something I've been keeping under my wing.</p><div class="cover"><img id="coverImage" src="scene-private-library.jpg" alt="P Money, Maureen's much-loved pink flamingo"></div><button id="open" class="primary">Open my secret diary</button><p class="note">December 19 · Happy birthday, Maureen</p></section>
-<section id="inside" class="hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px"><div><p class="kicker">For Maureen</p><h2>P Money’s Secret Diary</h2></div><button id="back" class="secondary">Close diary</button></div><div class="diary"><div class="frame"><div class="stage"><canvas id="puppet" width="1080" height="1350" aria-label="Animated photograph of P Money"></canvas><span class="recording" id="camLabel">P MONEY CAM</span></div><div class="controls"><p id="entryMeta" class="kicker" style="width:100%"></p><h2 id="entryTitle"></h2><p id="message" class="note"></p><audio id="audio" controls preload="metadata"></audio><button id="play" class="primary">Play entry</button><button id="preview" class="secondary">Test subtle motion</button><label id="sceneLabel" class="note" style="width:100%">Diary setting <select id="sceneSelect" style="background:#4a3543;color:#fbf1e9;border:1px solid #735867;border-radius:8px;padding:8px;margin-left:8px"><option value="0">Private library</option><option value="1">Snowy reading nook</option><option value="2">Davos hotel balcony</option><option value="3">Garage-office shrimp feast</option><option value="4">San Francisco apartment</option><option value="5">San Francisco City Hall at dusk</option><option value="6">Campbell apartment balcony</option></select></label></div></div><aside class="chapters"><p class="kicker">Confidential</p><h2>Diary entries</h2><div id="chapters"></div></aside></div><p class="end">Always in your corner. Always under your wing.</p></section>
+<section id="inside" class="hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px"><div><p class="kicker">For Maureen</p><h2>P Money’s Secret Diary</h2></div><button id="back" class="secondary">Close diary</button></div><div class="diary"><div class="frame"><div class="stage"><canvas id="puppet" width="1080" height="1350" aria-label="Animated photograph of P Money"></canvas><span class="recording" id="camLabel">P MONEY CAM</span></div><div class="controls"><p id="entryMeta" class="kicker" style="width:100%"></p><h2 id="entryTitle"></h2><p id="message" class="note"></p><audio id="audio" controls preload="metadata"></audio><button id="play" class="primary">Play entry</button><button id="preview" class="secondary">Test subtle motion</button><label id="sceneLabel" class="note" style="width:100%">Diary setting <select id="sceneSelect" style="background:#4a3543;color:#fbf1e9;border:1px solid #735867;border-radius:8px;padding:8px;margin-left:8px"><option value="0">Private library</option><option value="1">Snowy reading nook</option><option value="2">Davos hotel balcony</option><option value="3">Garage-office shrimp feast</option><option value="4">San Francisco apartment</option><option value="5">San Francisco City Hall at dusk</option><option value="6">Campbell apartment balcony</option><option value="7">Shrimpy Claus · Christmas tree</option></select></label></div></div><aside class="chapters"><p class="kicker">Confidential</p><h2>Diary entries</h2><div id="chapters"></div></aside></div><p class="end">Always in your corner. Always under your wing.</p></section>
 <section id="setup" class="setup hidden"><p class="kicker">Brett's private setup</p><h2>Record P Money’s diary</h2><p class="sub">Add your own recordings (MP3, M4A, WAV or other browser-supported audio). Rename entries as needed. Then save a finished copy for Maureen. Your files stay on this device.</p><div id="inputs" class="setup-grid"></div><button id="try" class="secondary">Test the diary</button> <button id="export" class="primary">Save birthday diary</button><p id="saveStatus" class="note"></p></section>
 </main><script id="settings" type="application/json">{
  "image": "scene-private-library.jpg",
  "finished": true,
  "entries": [
   {
-   "title": "P Money’s birthday introduction",
-   "audio": "entry-01-p-moneys-birthday-introduction.mp3",
+   "title": "SVJ - December 19, 2026",
+   "audio": "entry-01-p-moneys-birthday-introduction.mp3?v=2",
    "date": "December 19, 2026",
    "location": "Private library",
    "sceneIndex": 0
   },
   {
-   "title": "P Money’s Hiding Plan",
-   "date": "January 23, 2026",
-   "location": "Davos, Switzerland",
-   "sceneIndex": 2,
-   "audio": "entry-02-p-moneys-hiding-plan.mp3",
-   "lookAround": true
-  },
-  {
-   "title": "Finally! Shrimp Delivery Day!",
-   "date": "December 1, 2019",
-   "location": "Garage office · secret shrimp feast",
-   "sceneIndex": 3,
-   "audio": "entry-03-finally-shrimp-delivery-day.mp3"
-  },
-  {
-   "title": "Helping B Get the Courage",
+   "title": "SVJ - April 8, 2012",
    "date": "April 8, 2012",
    "location": "San Francisco, California",
    "sceneIndex": 4,
    "audio": "entry-04-helping-b-get-the-courage.mp3"
   },
   {
-   "title": "P’s Getting Angry!",
+   "title": "SVJ - July 7, 2015",
    "date": "July 7, 2015",
    "location": "San Francisco · City Hall",
    "sceneIndex": 5,
    "audio": "entry-05-ps-getting-angry.mp3"
   },
   {
-   "title": "The Triplets Emergency Meeting",
+   "title": "SVJ - March 29, 2017",
    "date": "March 29, 2017",
    "location": "Campbell, California · with Dog Bear Pig",
    "sceneIndex": 6,
@@ -56,6 +41,28 @@
     "bearStart": 79.65,
     "bearEnd": 80.95
    }
+  },
+  {
+   "title": "SVJ - December 1, 2019",
+   "date": "December 1, 2019",
+   "location": "Garage office · secret shrimp feast",
+   "sceneIndex": 3,
+   "audio": "entry-03-finally-shrimp-delivery-day.mp3"
+  },
+  {
+   "title": "SVJ - December 24, 2022",
+   "date": "December 24, 2022",
+   "location": "Shrimpy Claus · Christmas tree",
+   "sceneIndex": 7,
+   "audio": "entry-svj-december-24-2022.mp3"
+  },
+  {
+   "title": "SVJ - January 23, 2026",
+   "date": "January 23, 2026",
+   "location": "Davos, Switzerland",
+   "sceneIndex": 2,
+   "audio": "entry-02-p-moneys-hiding-plan.mp3",
+   "lookAround": true
   },
   {
    "title": "How it all began",
@@ -106,6 +113,10 @@
   {
    "name": "Campbell apartment balcony",
    "image": "scene-campbell-apartment-balcony.jpg"
+  },
+  {
+   "name": "Shrimpy Claus · Christmas tree",
+   "image": "scene-shrimpy-claus-christmas-tree.jpg"
   }
  ],
  "sceneIndex": 0
@@ -129,6 +140,7 @@ rigs.push({...rigs[1],crop:0,eye:[446,395,21,39,.05],sample:[418,293,45,82],head
 rigs.push({...rigs[0],crop:10,eye:[365,793,38,30,.62],sample:[263,680,85,80],hinge:[410,795],lower:[[410,795],[481,805],[571,823],[666,850],[754,877],[842,896],[855,899],[847,918],[830,929],[802,940],[770,932],[717,915],[651,898],[584,878],[524,864],[471,851],[437,839],[410,820]],head:[100,465,910,660]});
 rigs.push({"crop":45,"eye":[703,794,32,35,0.35],"sample":[731,689,65,70],"hinge":[633,826],"dir":-1,"lower":[[633,826],[579,834],[516,847],[449,866],[384,885],[323,904],[288,897],[289,919],[300,944],[321,959],[346,961],[370,954],[400,934],[437,906],[483,888],[531,875],[580,865],[621,859],[638,849]],"head":[230,520,770,530],"trunk":[370,900,650,500],"emphatic":true});
 rigs.push({"crop":38,"eye":[264,440,20,30,0.06],"sample":[257,351,40,51],"dir":0,"mouth":[403,800,23,21],"mouthSample":[381,763,46,33],"head":[141,236,380,668],"trunk":[0,879,544,544],"trees":[[703,0,375,216],[895,329,183,175]],"sidekick":{"bear":true,"mouth":[737,1016,26,17],"mouthSample":[711,1025,51,24],"head":[522,514,520,570],"eyes":[{"eye":[630,752,19,33,-0.18],"sample":[640,661,43,72]},{"eye":[829,755,24,32,0.25],"sample":[783,662,49,66]}]}});
+rigs.push({"crop":35,"eye":[638,285,23,26,0.15],"sample":[630,201,38,44],"hinge":[597,315],"dir":-1,"lower":[[597,315],[551,328],[501,346],[454,365],[408,388],[356,397],[361,412],[373,422],[388,426],[403,421],[428,405],[455,385],[487,372],[524,359],[556,351],[586,343],[598,334]],"head":[303,62,693,565],"trunk":[347,529,462,431],"lights":[[823,1068,31,"#ff6942"],[751,1117,23,"#ff5656"],[679,1176,22,"#6ffff2"],[547,1189,30,"#ff5233"],[473,1250,30,"#ff5550"],[961,1182,27,"#ff9f3a"],[939,1253,30,"#62fff6"],[765,1279,30,"#ff6d44"],[616,1416,20,"#ffba4c"],[969,1419,25,"#ff4d9b"]]});
 let bearAmount=0,nextBearBlink=0,bearBlinkAt=-1000;
 let sceneIndex=0,lastFrame=-1000,checkStart=-1,checkTimer=null,looked=false,pickToken=0;const CHECK_MS=3100;
 function clipPath(ctx,points){ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(const p of points.slice(1))ctx.lineTo(p[0],p[1]);ctx.closePath()}
@@ -232,7 +244,13 @@ function draw(t){
  if(rig.sidekick){const b=rig.sidekick;smallPlushMouth(b,bearAmount);for(const e of b.eyes)applyBlink({...b,...e},bearBlink);}
  c.clearRect(0,0,W,VH);c.drawImage(frame,0,crop,W,VH,0,0,W,VH);
  if(!reduced){
-   if(rig.trees)rig.trees.forEach((rect,j)=>{const wind=Math.sin(t*.0011+j*1.5)+.45*Math.sin(t*.0026+j);swayPatch(rect,wind*.92,0,wind*.0056,crop,.88)});
+   if(rig.lights){rig.lights.forEach(([x,y,r,col],j)=>{
+   const glimmer=.10+.10*Math.sin(t*.0018+j*2.17)+.05*Math.sin(t*.0031+j);
+   c.save();c.globalCompositeOperation='screen';c.globalAlpha=Math.max(0,glimmer);
+   const glow=c.createRadialGradient(x,y-crop,0,x,y-crop,r);
+   glow.addColorStop(0,col);glow.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=glow;c.fillRect(x-r,y-crop-r,2*r,2*r);c.restore();
+ });}
+ if(rig.trees)rig.trees.forEach((rect,j)=>{const wind=Math.sin(t*.0011+j*1.5)+.45*Math.sin(t*.0026+j);swayPatch(rect,wind*.92,0,wind*.0056,crop,.88)});
    const breath=Math.sin(t*.00127);
    swayPatch(rig.trunk,.65*Math.sin(t*.001),breath*.8,.0008*breath,crop,.82);
    const nod=Math.sin(t*.00106)+.35*Math.sin(t*.0021+.75);
@@ -263,7 +281,7 @@ function draw(t){
 }
 requestAnimationFrame(draw);
 function available(){return cfg.entries.some(e=>e.audio)}
-function renderChapters(){const list=$('#chapters');list.replaceChildren();cfg.entries.forEach((e,i)=>{if(cfg.finished&&!e.audio)return;let b=document.createElement('button');b.className='entry'+(i===selected?' active':'');b.setAttribute('aria-pressed',i===selected);let n=document.createElement('span');n.className='num';n.textContent=String(i+1).padStart(2,'0');let x=document.createElement('span'),title=document.createElement('span');title.textContent=e.title;x.append(title);let s=document.createElement('small');s.textContent=e.audio?(e.date?[e.date,e.location].filter(Boolean).join(' · '):'Video diary'):'Awaiting recording';x.append(s);b.append(n,x);b.onclick=()=>{choose(i);if(matchMedia('(max-width:700px)').matches)$('.frame').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});if(cfg.entries[i].audio)play()};list.append(b)})}
+function renderChapters(){const list=$('#chapters');list.replaceChildren();cfg.entries.forEach((e,i)=>{if(!e.audio)return;let b=document.createElement('button');b.className='entry'+(i===selected?' active':'');b.setAttribute('aria-pressed',i===selected);let n=document.createElement('span');n.className='num';n.textContent=String(i+1).padStart(2,'0');let x=document.createElement('span'),title=document.createElement('span');title.textContent=e.title;x.append(title);let s=document.createElement('small');s.textContent=e.title.startsWith('SVJ - ')?'':(e.audio?(e.date?[e.date,e.location].filter(Boolean).join(' · '):'Video diary'):'Awaiting recording');if(s.textContent)x.append(s);b.append(n,x);b.onclick=()=>{choose(i);if(matchMedia('(max-width:700px)').matches)$('.frame').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});if(cfg.entries[i].audio)play()};list.append(b)})}
 function choose(i){bearAmount=0;nextBearBlink=performance.now()+1800;cancelLook();pickToken++;looked=false;a.pause();testUntil=0;selected=i;const e=cfg.entries[i];sceneIndex=e.sceneIndex??0;const scene=cfg.scenes[sceneIndex];amount=0;nextBlink=performance.now()+2500;if(photo.src!==scene.image)photo.src=scene.image;const sel=$('#sceneSelect');if(sel)sel.value=String(e.sceneIndex??0);$('#entryMeta').textContent=[e.date,e.location].filter(Boolean).join(' · ');$('#camLabel').textContent=e.location?'P MONEY CAM · '+e.location.toUpperCase():'P MONEY CAM';$('#entryTitle').textContent=e.title;$('#message').textContent=e.audio?'Press play to hear this entry.':'Add a voice recording below to bring this entry to life.';if(e.audio){a.src=e.audio;a.classList.remove('hidden')}else{a.removeAttribute('src');a.load();a.classList.add('hidden')}$('#play').disabled=!e.audio;renderChapters()}
 async function initAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!audioContext){let AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext=new AC();analyser=audioContext.createAnalyser();analyser.fftSize=1024;data=new Uint8Array(analyser.fftSize);source=audioContext.createMediaElementSource(a);source.connect(analyser);analyser.connect(audioContext.destination)}if(audioContext.state!=='running')await Promise.race([audioContext.resume(),new Promise(r=>setTimeout(r,800))])}
 function cancelLook(){
